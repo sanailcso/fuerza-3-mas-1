@@ -1,4 +1,4 @@
-const CACHE = "fuerza-app-v8";
+const CACHE = "fuerza-app-v9-nutrition-trends";
 const ROOT = new URL(self.registration.scope).pathname;
 const SHELL = [ROOT, ...["nutrition.html", "nutrition.css", "nutrition.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-512-maskable.png", "icons/apple-touch-icon.png"].map(path => ROOT + path)];
 self.addEventListener("install", event => {
@@ -18,3 +18,4 @@ self.addEventListener("fetch", event => {
     return response;
   }).catch(() => caches.match(request).then(cached => cached || (request.mode === "navigate" ? caches.match(ROOT) : Response.error()))));
 });
+

@@ -14,8 +14,44 @@
   <div class="title"><div><h1>Comidas</h1><p>Una estimación útil que puedes corregir.</p></div><input id="date" type="date" aria-label="Fecha del diario"></div>
   <section class="summary" aria-label="Resumen del día"><div><span>Calorías</span><strong id="totalKcal">0</strong><small>kcal</small></div><div><span>Proteínas</span><strong id="totalProtein">0</strong><small>g</small></div><div><span>Comidas</span><strong id="totalMeals">0</strong></div></section>
   <div class="actions"><button id="photoBtn" class="primary">📷 Foto de comida</button><button id="textBtn">Describir comida</button><button id="barcodeBtn">Código de barras</button></div>
+  <div id="completeDayWrap" class="complete-day" hidden>
+      <label><input id="completeDay" type="checkbox"> Ya he anotado todas las comidas del día</label>
+      <small>Solo los días completos sirven para estimar la tendencia de peso.</small>
+    </div>
+  <section class="panel trends" aria-labelledby="trendsTitle">
+    <h2 id="trendsTitle">Cómo voy</h2>
+    <p class="trend-note">La media solo incluye días con al menos una comida registrada. Un día a medias cuenta con lo que hayas anotado.</p>
+    <div class="trend-periods">
+      <section class="trend-period" aria-labelledby="weekTitle">
+        <div class="row"><h3 id="weekTitle">Semana actual</h3><div class="week-nav">
+          <button type="button" id="prevWeek" aria-label="Semana anterior">‹</button>
+          <button type="button" id="nextWeek" aria-label="Semana siguiente">›</button>
+        </div></div>
+        <div id="weekTrend" aria-live="polite"></div>
+      </section>
+      <section class="trend-period" aria-labelledby="monthTitle">
+        <h3 id="monthTitle">Mes hasta hoy</h3>
+        <div id="monthTrend" aria-live="polite"></div>
+      </section>
+    </div>
+    <details class="trend-settings" id="trendSettings">
+      <summary>Objetivos diarios, basal y mantenimiento</summary>
+      <form id="trendGoals">
+        <div class="goal-fields">
+          <label>Objetivo de calorías (kcal)<input type="number" id="kcalGoal" min="1" step="1" inputmode="numeric" placeholder="Sin configurar"></label>
+          <label>Metabolismo basal (kcal)<input type="number" id="basalGoal" min="1" step="1" inputmode="numeric" placeholder="Sin configurar"></label>
+          <label>Calorías de mantenimiento (kcal)<input type="number" id="maintenanceGoal" min="1" step="1" inputmode="numeric" placeholder="Sin configurar"></label>
+          <label>Objetivo de proteína (g)<input type="number" id="proteinGoal" min="1" step="1" inputmode="numeric" placeholder="Sin configurar"></label>
+        </div>
+        <p class="trend-note">El basal es el gasto en reposo. El mantenimiento es el gasto total diario, incluida la actividad. Para estimar la tendencia de peso se usa el mantenimiento.</p>
+        <button type="submit">Guardar objetivos</button>
+        <span class="trend-note" id="goalStatus" role="status"></span>
+      </form>
+    </details>
+  </section>
   <section class="panel" id="frequentPanel"><h2>Repetir una comida</h2><div id="frequent" class="chips"></div></section>
-  <section class="panel"><div class="row"><h2>Diario</h2><button id="exportBtn" class="subtle">Exportar datos</button></div><div id="mealList"></div></section>
+  <section class="panel"><div class="row"><h2>Diario</h2><button id="exportBtn" class="subtle">Exportar datos</button></div><div id="mealList"></div>
+  </section>
   <p class="foot">Las cantidades calculadas desde una foto son orientativas. Ajusta los gramos y los ingredientes antes de guardar.</p>
 </main>
 <dialog id="editor"><form method="dialog" class="modal"><div class="row"><h2 id="editorTitle">Nueva comida</h2><button class="icon" value="cancel" aria-label="Cerrar">×</button></div>
@@ -29,3 +65,4 @@
 <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
 <script src="nutrition.js" defer></script>
 </body></html>
+
